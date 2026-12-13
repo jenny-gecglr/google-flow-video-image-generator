@@ -27,7 +27,7 @@ Before generating anything, check that each tool is available. For anything miss
 | Chrome with browser automation (for example Claude in Chrome) | the browser tools are listed and a tab opens | Install the extension and connect it |
 | Flow account | `flow.google.com` opens signed in | The user signs in |
 | `ffmpeg` | `ffmpeg -version` | Windows: `winget install Gyan.FFmpeg`. macOS: `brew install ffmpeg`. Linux: the package manager. |
-| Node.js (for HyperFrames) | `node --version` | Install from nodejs.org; HyperFrames then runs with `npx hyperframes` |
+| Python 3 (for the rough cut) | `python --version` | Install from python.org |
 | 4K upscaler | a Colab notebook with Real-ESRGAN is ready | Free cloud GPU notebook (Google Colab, L4 GPU): upload the 1K images, run Real-ESRGAN 4x, download the results. In the author's tests: about 4 s per image. Large zips can be split, or moved through Drive. |
 | Download extension (optional) | installed in Chrome | Only for the backup download route |
 
@@ -49,13 +49,13 @@ If the file starts with a shared "world vocabulary" block (the characters, symbo
    - *Cautions:* do not download files by hand in the browser. Do not download in parallel: Flow shows reCAPTCHA and "one upscale at a time" warnings. Files typically arrive in the Downloads folder as `NNN_hash.ext`.
 4. **Check for gaps.** Count the numbered files and report missing numbers. Flow's own 4K upscale takes about 25 s per image (300 files is roughly 2 to 2.5 hours), so do not run upscales in parallel.
 5. **Storyboard.** Make 640 px previews with `ffmpeg`, label each with number, type and time, and compose them into sheets of 24. Missing items appear as gray boxes. Keep prompt order. Display the finished sheets to the user (open or attach the images): two sheets of 24 for 48 items. If you also publish a design page, set it to fill the page rather than using a canvas view, because the canvas view disappears in the side panel.
-6. **Rough cut.** Scaffold a HyperFrames project (HyperFrames is an HTML-to-video tool, run with `npx hyperframes`) and:
+6. **Rough cut.** Write a Python script that drives `ffmpeg` and:
    - take durations from the prompt labels;
    - use lightweight 1920 px preview copies (4K freezes low-memory machines);
    - cut audio from the narration track with the same time ranges and check it against the subtitle timings;
    - add a gentle Ken Burns move with 0.25 s fade in and out, and keep video clips muted;
-   - run `npx hyperframes check --json`, then `npx hyperframes preview --background` and show it in the browser panel.
-   By default no final render is taken here, and large files are not copied to cloud storage; switch to full-resolution files only if the user asks for a final render.
+   - write a preview video file, check its length against the narration with `ffprobe`, look at frames from it, and then show it to the user.
+   By default only this preview is made, with no final render, and large files are not copied to cloud storage; switch to full-resolution files only if the user asks for a final render.
 
 ## Single image requests
 

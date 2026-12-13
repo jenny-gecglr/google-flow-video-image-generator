@@ -36,7 +36,7 @@ This skill gives Claude one strict, repeatable routine for the whole line, so yo
 
 1. **Write the script once.** Your prompt file carries labels, timings and a shared world vocabulary (characters, symbols, style).
 2. **Let Claude run the line.** It generates in Flow, asks before any credit is spent, numbers every output and downloads the project.
-3. **Check and review.** A gap check, storyboard sheets and a HyperFrames rough cut show you what you have before you edit.
+3. **Check and review.** A gap check, storyboard sheets and a Python + ffmpeg rough cut show you what you have before you edit.
 
 ## 4K without the credit bill
 
@@ -90,7 +90,7 @@ flowchart TD
 | 3 | Download | Main route: the project zip. Backup route: an optional download extension. Images are upscaled to 4K outside Flow, videos are brought to 1080p with `ffmpeg`. |
 | 4 | Check for gaps | Numbered files are counted and missing numbers reported. |
 | 5 | Storyboard | Labeled 640 px previews in sheets of 24; missing items show as gray boxes. |
-| 6 | Rough cut | A HyperFrames preview with durations from your prompt labels, light previews, narration cut to the same time ranges, gentle Ken Burns motion and short fades. |
+| 6 | Rough cut | A Python + ffmpeg preview with durations from your prompt labels, light previews, narration cut to the same time ranges, gentle Ken Burns motion and short fades. |
 
 ## The prompt file
 
@@ -139,7 +139,7 @@ Everything below is checked on the first run, and the skill offers to install wh
 | A Google Flow account, signed in through Chrome | Generation | You sign in yourself |
 | `ffmpeg` | Previews and 1080p video | `winget install Gyan.FFmpeg` (Windows), `brew install ffmpeg` (macOS) |
 | A free cloud GPU notebook with Real-ESRGAN (recommended) | Upscaling images to 4K | Google Colab with an L4 GPU: upload the 1K images, run the 4x upscale, download. About 4 s per image in the author's tests. |
-| Optional: Node.js and HyperFrames | The rough-cut preview | Node.js, then `npx hyperframes` |
+| Optional: Python 3 (with `ffmpeg`) | The rough-cut preview | Install from python.org |
 | Optional: a Chrome download extension | The backup download route | Install it in Chrome |
 
 ## Install
