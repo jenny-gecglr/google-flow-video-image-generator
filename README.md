@@ -2,7 +2,9 @@
 
 ![Google Flow Video and Image Generator](assets/banner.jpg)
 
-> Hand Claude a prompt file and get back numbered, 4K-ready images and 1080p video from Google Flow, with a storyboard and a rough cut, and credits that are never spent behind your back.
+> Hand Claude a prompt file and get back numbered images upscaled to 4K and Flow's 720p video scaled to 1080p, with a storyboard and a rough cut, and credits that are never spent behind your back.
+
+*Claude Code skill*
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-blueviolet)
@@ -44,8 +46,8 @@ This skill gives Claude one strict, repeatable routine for the whole line, so yo
 Flow's project download gives images at 1K and video at 720p, and its own bulk 4K download is lower quality. This skill closes that gap on purpose:
 
 - **Images** are upscaled to **4K outside Flow** (for example Real-ESRGAN on a free cloud GPU notebook), keeping the prompt number in every file name.
-- **Video** is brought to **1080p** with `ffmpeg`. It is never upscaled to 4K, because that is very expensive in credits.
-- The result: sharp 4K stills and clean 1080p clips, with the heavy conversion done outside Flow.
+- **Video** comes out of the project zip at **720p** and is scaled to **1080p** with `ffmpeg`. This only resizes the 720p file: it adds no detail the 720p original does not have. Video is never upscaled to 4K, because that is very expensive in credits.
+- The result: 4K stills and 1080p clips scaled from the 720p originals, with the conversion done outside Flow.
 
 ## What makes it different
 
@@ -88,7 +90,7 @@ flowchart TD
 |---|---|---|
 | 1 | Generate | A new Flow project per video. The shared vocabulary block plus one group of 24 prompts is pasted for each submission, and the credit cost is shown to you first. |
 | 2 | Rename | Every item is renamed with its prompt number (001, 002, ...), 24 at a time. |
-| 3 | Download | Main route: the project zip. Backup route: an optional download extension. Images are upscaled to 4K outside Flow, videos are brought to 1080p with `ffmpeg`. |
+| 3 | Download | Main route: the project zip. Backup route: an optional download extension. Images are upscaled to 4K outside Flow, videos are scaled from 720p to 1080p with `ffmpeg`. |
 | 4 | Check for gaps | Numbered files are counted and missing numbers reported. |
 | 5 | Storyboard | Labeled 640 px previews in sheets of 24; missing items show as gray boxes. |
 | 6 | Rough cut | A Python + ffmpeg preview with durations from your prompt labels, light previews, narration cut to the same time ranges, gentle Ken Burns motion and short fades. |
@@ -119,7 +121,7 @@ Each prompt starts with a label, followed by one paragraph:
 ## Quality targets
 
 - **Images:** 4K.
-- **Video:** 1080p. Video is never upscaled to 4K, because it is very expensive in credits.
+- **Video:** 1080p, scaled from the 720p video in Flow's project zip with `ffmpeg`, so it holds no more detail than the 720p file. Video is never upscaled to 4K, because it is very expensive in credits.
 - Flow's own bulk 4K download is not used; its quality is lower.
 
 ## Guardrails
