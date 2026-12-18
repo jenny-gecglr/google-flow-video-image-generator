@@ -1,16 +1,38 @@
 # Google Flow Video and Image Generator
 
-![Google Flow Video and Image Generator](assets/banner.jpg)
+<img src="assets/banner.jpg" alt="Google Flow Video and Image Generator" width="770">
 
-> Hand Claude a prompt file and get back numbered images upscaled to 4K and Flow's 720p video scaled to 1080p, with a storyboard and a rough cut, and credits that are never spent behind your back.
+**Hand Claude a prompt file and get back numbered images upscaled to 4K and Flow's 720p video scaled to 1080p, with a storyboard and a rough cut, and credits that are never spent behind your back.**
 
 *Claude Code skill*
+
+Claude works the Flow web app in your own signed-in Chrome, renames every output with its prompt number and counts the gaps. Anything that costs credits waits until you have seen Flow's displayed price and said yes.
+
+**Needs:** Claude Code with Claude in Chrome, your own Google Flow account (generation spends your Flow credits) and `ffmpeg`. Optional: Python 3 for the rough cut, a free cloud GPU notebook for 4K images. Details in [Requirements](#requirements).
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-blueviolet)
 ![Credit approval](https://img.shields.io/badge/credits-ask%20first-brightgreen)
 
 > **Heads up:** Flow has no official API. This skill drives the Flow web app in your own logged-in Chrome session through browser automation. Check Google's terms of use and accept the account risk before using it.
+
+## Try it in two steps
+
+This is a skill, with no script to run on its own. Every run uses your Flow account, so it happens inside Claude Code, with Chrome connected and you signed in to Flow.
+
+1. Put the skill in your Claude skills folder:
+
+   ```bash
+   git clone https://github.com/jenny-gecglr/google-flow-video-image-generator.git ~/.claude/skills/google-flow-video-image-generator
+   ```
+
+2. Save a prompt file in the [format below](#the-prompt-file), one labeled prompt per scene, and ask:
+
+   ```text
+   Generate this prompt file in Flow.
+   ```
+
+Claude opens a new Flow project, pastes your vocabulary block with the first group of prompts and stops at Flow's price for your yes. See the [example conversation](#example-conversation).
 
 **Contents:** [Why](#why-this-exists) · [Prompt file to rough cut](#prompt-file-to-rough-cut) · [What makes it different](#what-makes-it-different) · [4K without the credit bill](#4k-without-the-credit-bill) · [How it works](#how-it-works) · [The prompt file](#the-prompt-file) · [Credit safety](#credit-safety) · [Quality targets](#quality-targets) · [Guardrails](#guardrails) · [Requirements](#requirements) · [Install](#install) · [Example prompts](#example-prompts) · [Example conversation](#example-conversation) · [FAQ](#faq) · [Limitations](#limitations) · [Credits](#credits) · [License](#license)
 
